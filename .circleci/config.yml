@@ -375,6 +375,9 @@ workflows:
             - embeddable-explorer-write
           requires:
             - build-github-versioned-umd-explorer
+          filters:
+            branches:
+              only: main
       - build-npm-versioned-umd-explorer:
           requires:
             - set-env-vars
