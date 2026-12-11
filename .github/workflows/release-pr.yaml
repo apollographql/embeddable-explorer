@@ -4,12 +4,15 @@ on:
   push:
     branches:
       - main
-      - maya/version-0
 
 jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v3.7.0
@@ -17,18 +20,23 @@ jobs:
           # This makes Actions fetch all Git history so that Changesets can generate changelogs with the correct commits
           fetch-depth: 0
 
-      - name: Setup Node.js 16.x
-        uses: actions/setup-node@v3.9.1
+      - name: Set up Node.js
+        uses: actions/setup-node@v4.4.0
         with:
-          node-version: 16.x
+          node-version: 22.20.0
+
+      - name: Install npm with staged publishing support
+        run: npm install --global npm@11.15
 
       - name: Install Dependencies
         run: npm i
 
-      - name: Create Release Pull Request / NPM Publish
+      # Changesets calls npm publish internally. Route it through npm stage publish.
+      - run: echo "${{ github.workspace }}/scripts/changesets-wrapper" >> "$GITHUB_PATH"
+
+      - name: Create Release Pull Request / Stage npm Packages
         uses: changesets/action@v1.9.0
         with:
           publish: npm run publish-changeset
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

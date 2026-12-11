@@ -8,7 +8,7 @@ workflows:
         - 'actions/setup-node@v3.9.1'
     '.github/workflows/release-pr.yaml':
         - 'actions/checkout@v3.7.0'
-        - 'actions/setup-node@v3.9.1'
+        - 'actions/setup-node@v4.4.0'
         - 'changesets/action@v1.9.0'
     '.github/workflows/size.yml':
         - 'actions/checkout@v3.7.0'
@@ -22,6 +22,11 @@ dependencies:
     'actions/setup-node@v3.9.1':
         ref: 'v3.9.1'
         commit: 'sha1-3235b876344d2a9aa001b8d1453c930bba69e610'
+        owner_id: 44036562
+        repo_id: 189476904
+    'actions/setup-node@v4.4.0':
+        ref: 'v4.4.0'
+        commit: 'sha1-49933ea5288caeca8642d1e84afbd3f7d6820020'
         owner_id: 44036562
         repo_id: 189476904
     'andresz1/size-limit-action@v1.6.1':
