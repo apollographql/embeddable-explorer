@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Changesets needs this shim until it supports staged publishing directly.
+set -euo pipefail
+
+# Exclude the wrapper only during lookup so nested npm calls still use it.
+self_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+real_npm="$(PATH="${PATH//$self_dir:/}" command -v npm)"
+
+if [[ "${1:-}" == publish ]]; then
+  shift
+  exec "$real_npm" stage publish "$@"
+fi
+
+exec "$real_npm" "$@"
